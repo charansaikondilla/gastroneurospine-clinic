@@ -26,6 +26,8 @@
     e.preventDefault(); e.stopImmediatePropagation();
     const existing = document.getElementById('pop');
     if (existing && existing.open) existing.close();
+    const anatomy = document.getElementById('anatomy-dialog');
+    if (anatomy && anatomy.open) anatomy.close();
     openConsult(link);
   }, true);
   dialog.querySelector('.consult-close').addEventListener('click', () => dialog.close());
