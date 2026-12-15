@@ -1,0 +1,5 @@
+# Search engines and AI assistants are welcome to read this website.
+User-agent: *
+Allow: /
+
+Sitemap: https://gastroneuroandspine.in/sitemap.xml
