@@ -201,7 +201,7 @@
   }
 
   /* ---------- a story pinned to the screen while the page scrolls through its steps ---------- */
-  function flowStory(sec, api) { const steps = $('.step', sec); let frame = 0, previous = -1; const update = () => { frame = 0; if (!steps.length) return; const focus = innerHeight * .44; let index = 0, distance = Infinity; steps.forEach((step, i) => { const r = step.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - focus); if (d < distance) { distance = d; index = i; } }); if (index !== previous) { previous = index; steps.forEach((step, i) => step.classList.toggle('is-on', i === index)); api.update(Math.min(.999, (index + .15) / api.n), index); } }; const schedule = () => { if (!frame) frame = requestAnimationFrame(update); }; window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule); schedule(); stops.push(() => { window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); if (frame) cancelAnimationFrame(frame); }); }
+  function flowStory(sec, api) { if (!sec || !api) return; const steps = $$('.step', sec); let frame = 0, previous = -1; const update = () => { frame = 0; if (!steps.length) return; const focus = innerHeight * .44; let index = 0, distance = Infinity; steps.forEach((step, i) => { const r = step.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - focus); if (d < distance) { distance = d; index = i; } }); if (index !== previous) { previous = index; steps.forEach((step, i) => step.classList.toggle('is-on', i === index)); api.update(Math.min(.999, (index + .15) / api.n), index); } }; const schedule = () => { if (!frame) frame = requestAnimationFrame(update); }; window.addEventListener('scroll', schedule, { passive: true }); window.addEventListener('resize', schedule); schedule(); stops.push(() => { window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); if (frame) cancelAnimationFrame(frame); }); }
   function pinStory(sec, api) {
     const steps = $$('.step', sec), pips = $$('.pip', sec), box = $('.steps', sec); let cur = -1;
     if (live && box) { box.style.height = ''; const need = Math.max(...steps.map(s => s.offsetHeight)); if (need > box.clientHeight) box.style.height = need + 'px'; }
@@ -397,10 +397,10 @@
       acts: [['go', 'Open the request form', '/book-appointment/'], ['wa', 'Book on WhatsApp', 'Hello, I would like to book an appointment at GastroNeuroSpine Clinic.']] },
     gastro: { say: 'Problems of the food pipe, stomach, liver, gallbladder, pancreas and bowel are seen by Dr. Naresh Veludandi.',
       acts: [['go', 'About gastroenterology', '/gastroenterology/'], ['go', 'About Dr. Naresh', '/dr-naresh-veludandi/'], ['wa', 'Ask on WhatsApp', 'Hello, I have a digestive problem and would like to see Dr. Naresh Veludandi.']] },
-    neuro: { say: 'For neurology, contact Dr. B Dinesh Kumar. Dr. Nikhil Veludandi provides neurosurgical care.',
-      acts: [['go', 'About neurology', '/neurology-neurosurgery/'], ['go', 'About Dr. Nikhil', '/dr-nikhil-veludandi/'], ['wa', 'Ask on WhatsApp', 'Hello, I have a brain or nerve problem and would like to see Dr. Nikhil Veludandi.']] },
-    spine: { say: 'Neck and back pain, slipped discs and sciatica are seen by Dr. Nikhil Veludandi. Most are treated without surgery.',
-      acts: [['go', 'About spine care', '/spine-care/'], ['go', 'About Dr. Nikhil', '/dr-nikhil-veludandi/'], ['wa', 'Ask on WhatsApp', 'Hello, I have a back or neck problem and would like to see Dr. Nikhil Veludandi.']] },
+    neuro: { say: 'For neurology, contact Dr. B Dinesh Kumar. Dr. Nikhil Naresh Veludandi provides neurosurgical care.',
+      acts: [['go', 'About neurology', '/neurology-neurosurgery/'], ['go', 'About Dr. Nikhil', '/dr-nikhil-veludandi/'], ['wa', 'Ask on WhatsApp', 'Hello, I have a brain or nerve problem and would like to see Dr. Nikhil Naresh Veludandi.']] },
+    spine: { say: 'Neck and back pain, slipped discs and sciatica are seen by Dr. Nikhil Naresh Veludandi. Most are treated without surgery.',
+      acts: [['go', 'About spine care', '/spine-care/'], ['go', 'About Dr. Nikhil', '/dr-nikhil-veludandi/'], ['wa', 'Ask on WhatsApp', 'Hello, I have a back or neck problem and would like to see Dr. Nikhil Naresh Veludandi.']] },
     emg: { say: 'For urgent symptoms, go to your nearest hospital emergency department without waiting. To see a doctor, book a consultation.', acts: [['go', 'Book a consultation', '/book-appointment/']] },
     person: { say: 'Type your message below, or open WhatsApp now. A person at the clinic replies there.', acts: [['wa', 'Open WhatsApp', 'Hello, I have a question for GastroNeuroSpine Clinic.']] }
   };
@@ -643,7 +643,7 @@ document.addEventListener('click', e => {
   var input = document.getElementById('ss-input'), list = document.getElementById('ss-list');
   var index = null;
   function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  var SEL = 'h1,h2,h3,h4,summary,dt,.tags li,blockquote,.cv-tl strong,.cv-awards strong,.cv-stats span', FILE = '/assets/search.json?v=169f0e89', busy = false;
+  var SEL = 'h1,h2,h3,h4,summary,dt,.tags li,blockquote,.cv-tl strong,.cv-awards strong,.cv-stats span', FILE = '/assets/search.json?v=ecd0c687', busy = false;
   function load(){ if (index || busy) return; busy = true; fetch(FILE).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ index = d.map(function(x){ return {url: x[0], label: x[1], title: x[2], ctx: x[3], key: x[4], w: x[5], hay: (x[2] + ' ' + x[3] + ' ' + x[1]).toLowerCase()}; }); render(); }).catch(function(){ busy = false; list.innerHTML = '<li class="ss__empty">Search could not load. Check your connection and try again.</li>'; }); }
   function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function hl(s, toks){
