@@ -261,8 +261,8 @@
     },
     /* each specialty: the body at the top, then the same scroll story as the home page, right below it */
     gastro(view) { const sec = $('[data-story="gastro"]', view); flowStory(sec, window.createAnatomyStory($('.stage', sec), 'gastro')); },
-    neuro(view) { const sec = $('[data-story="neuro"]', view); flowStory(sec, window.createAnatomyStory($('.stage', sec), 'neuro')); },
-    spine(view) { const sec = $('[data-story="spinecare"]', view); flowStory(sec, window.createAnatomyStory($('.stage', sec), 'spine')); },
+    neuro(view) { const sec = $('[data-story="neuro"]', view), stage = sec && $('.stage', sec); const model = three('brain', stage); if (model) { model.start(); flowStory(sec, model); } else { flowStory(sec, window.createAnatomyStory(stage, 'neuro')); } },
+    spine(view) { const sec = $('[data-story="spinecare"]', view), stage = sec && $('.stage', sec); if (!stage) return; const model = three('spine', stage); const api = model || window.createAnatomyStory(stage, 'spine'); if (!api) return; if (model) model.start(); const names = ['The whole spine', 'Cervical spine · C1–C7', 'Thoracic spine · T1–T12', 'Lumbar spine · L1–L5', 'Spinal nerves']; const label = document.createElement('span'); label.className = 'spine-step-label'; label.textContent = names[0]; stage.appendChild(label); stops.push(() => label.remove()); const update = api.update.bind(api); api.update = (progress, index) => { label.textContent = names[index] || names[0]; update(progress, index); }; flowStory(sec, api); },
     reference() {}, about() {}, dinesh() {}, missing() {}, naresh() {}, nikhil() {}, reviews() {}, insurance() {}, locations() {},
     /* the Surgeries page always opens fresh: everything closed, then the operation a link asked for is opened */
     surgeries(view) { $$('details.op', view).forEach(d => { d.open = false; d.classList.remove('is-target'); }); $$('[data-openall]', view).forEach(b => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Open all ' + $$('details.op[data-d="' + b.dataset.openall + '"]', view).length; }); },
@@ -480,7 +480,7 @@
   /* On the Surgeries page, one button opens or closes all 12 operations of a department. */
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-openall]'); if (!b) return;
-  const all = [...document.querySelectorAll('#v-surgeries details.op[data-d="' + b.dataset.openall + '"]')], open = !all.every(d => d.open);
+  const all = [...(b.closest('section') || document).querySelectorAll('details.op[data-d="' + b.dataset.openall + '"]')], open = !all.every(d => d.open);
   all.forEach(d => { d.open = open; }); b.setAttribute('aria-pressed', String(open)); b.textContent = (open ? 'Close all ' : 'Open all ') + all.length;
 });
 
@@ -643,7 +643,7 @@ document.addEventListener('click', e => {
   var input = document.getElementById('ss-input'), list = document.getElementById('ss-list');
   var index = null;
   function clean(s){ return (s || '').replace(/\s+/g, ' ').trim(); }
-  var SEL = 'h1,h2,h3,h4,summary,dt,.tags li,blockquote,.cv-tl strong,.cv-awards strong,.cv-stats span', FILE = '/assets/search.json?v=ecd0c687', busy = false;
+  var SEL = 'h1,h2,h3,h4,summary,dt,.tags li,blockquote,.cv-tl strong,.cv-awards strong,.cv-stats span', FILE = '/assets/search.json?v=25ee5f4a', busy = false;
   function load(){ if (index || busy) return; busy = true; fetch(FILE).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ index = d.map(function(x){ return {url: x[0], label: x[1], title: x[2], ctx: x[3], key: x[4], w: x[5], hay: (x[2] + ' ' + x[3] + ' ' + x[1]).toLowerCase()}; }); render(); }).catch(function(){ busy = false; list.innerHTML = '<li class="ss__empty">Search could not load. Check your connection and try again.</li>'; }); }
   function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function hl(s, toks){

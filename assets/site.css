@@ -750,6 +750,27 @@ section[id^="surg-"]{scroll-margin-top:var(--hd)}
 #departments .dept-card.d-gastro{background:#075b5a}#departments .dept-card.d-spine{background:#083c7e}#departments .dept-card.d-neuro{background:#162357}#departments .dept-card .dept-content{display:flex;flex-direction:column;align-items:stretch}#departments .dept-doctor{align-items:center;gap:14px;margin-top:16px;padding:15px 0;border-top:1px solid #ffffff35}#departments .dept-doctor--second{margin-top:0;padding-top:13px}#departments .dept-doctor img{display:block;flex:0 0 74px;width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:center 4%!important;border:3px solid #ffffffd9;background:#e3f1f1}#departments .dept-doctor span{min-width:0}#departments .dept-doctor strong{font-size:16px;line-height:1.25;color:#fff}#departments .dept-doctor small{font-size:13px;line-height:1.4}#departments .dept-action{margin-top:auto;padding-top:8px}#departments .dept-card:focus-visible{outline:3px solid #47e5bf;outline-offset:3px}.neuro-specialist__photo img[src*="doctor-dinesh-portrait-v2"]{object-position:center 8%}.dinesh-profile-intro>img[src*="doctor-dinesh-portrait-v2"]{object-position:center 6%}@media(max-width:760px){#departments .dept-doctor img{flex-basis:68px;width:68px;height:68px}#departments .dept-doctor{gap:12px;margin-top:14px;padding:13px 0}#departments .dept-doctor--second{margin-top:0}}
 /* Consistent, centered profile portraits */
 .profile-portrait--simple{min-height:490px;overflow:hidden;border-radius:26px;background:#e5f2f0;box-shadow:0 22px 55px #092a3f1c}.profile-portrait--simple .profile-portrait__main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 10%}.profile-portrait--simple figcaption{z-index:1;right:14px;bottom:14px;padding:7px 10px;background:#06243bcc;color:#fff;border-radius:8px;font-size:12px}@media(max-width:760px){.profile-portrait--simple{min-height:350px}.profile-portrait--simple .profile-portrait__main{object-position:center 10%}}
+/* Specialist cards: keep every portrait visible and align the three profiles. */
+.docs--three{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.docs--three .dcard{min-width:0;grid-template-rows:auto 1fr}
+.docs--three .dcard__photo:not(.dcard__photo--face){min-height:0;aspect-ratio:4/3}
+.docs--three .dcard__photo:not(.dcard__photo--face) img{object-position:center top}
+.docs--three .dcard__body{align-content:start;grid-template-rows:auto auto 1fr auto auto;padding:24px;gap:10px}
+.docs--three .dcard__body .btns{justify-content:flex-start;align-items:stretch;gap:9px}
+.docs--three .dcard__body .btns .btn{padding:11px 16px;font-size:14px;text-align:center}
+@media(max-width:900px){.docs--three{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(max-width:600px){.docs--three{grid-template-columns:minmax(0,1fr);gap:18px}.docs--three .dcard__photo:not(.dcard__photo--face){aspect-ratio:4/3}.docs--three .dcard__body{padding:22px}.docs--three .dcard__body .btns .btn{flex:1 1 145px}}
+
+/* Show the interactive brain canvas when WebGL is available. */
+#sec-neuro .brain-real-stage.is-gl .gl{display:block!important}
+#sec-neuro .brain-real-stage.is-gl .brain-real-image{display:none!important}
+
+/* Make each doctor’s designation easy to see. */
+.dcard__role{justify-self:start;margin:0;padding:6px 10px;border-radius:8px;background:#e2f5ef;color:#006b59;font-size:13px;line-height:1.35;font-weight:700}
+
+/* Keep the current spine region named as the model follows the reading steps. */
+.spine-step-label{position:absolute;z-index:5;top:16px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:8px 13px;border:1px solid #a9eee1;border-radius:999px;background:#063d49ed;color:#effffb;font-size:13px;font-weight:700;text-align:center;white-space:nowrap;pointer-events:none}
+@media(max-width:760px){.anim #sec-spinecare .story__in{display:block}.anim #sec-spinecare .story__stage{position:sticky;top:var(--hd,70px);z-index:4;height:clamp(210px,34vh,300px);margin-bottom:20px}}
 /* Doctor CV profiles: stats, timelines, publications, awards */
 .cv{background:linear-gradient(180deg,#fff 0%,#f6faf9 100%)}
 .cv .profile-detail__heading{max-width:760px}
