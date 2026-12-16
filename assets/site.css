@@ -905,3 +905,27 @@ dialog.ss::backdrop{background:rgb(1 25 60/.55);backdrop-filter:blur(6px);animat
 .gdoc+.gdoc{padding-top:0}
 .phero.phero--book{background:radial-gradient(110% 90% at 80% 20%,#06357a 0%,var(--deep) 55%,#010f2a 100%)}@media(min-width:1501px){.hd .hd__in{max-width:1480px;padding-inline:28px}}@media(max-width:760px){.hd .hd__in{gap:10px;padding-inline:16px}.hd .top-menu{position:static}.hd .top-menu__panel{right:16px;top:calc(100% + 8px)}}
 .h1-kicker{display:block}
+/* Frame the doctor at the left of the specialty hero portraits in each card. */
+.gdoc__photo img,.dcard__photo img,.about-person__photo img,.profile-portrait--simple .profile-portrait__main,.qv__top img,.dept-doctor img {object-position: left top !important;}
+
+/* Illuminated specialist cards */
+.gdoc{position:relative;background:radial-gradient(ellipse at 8% 10%,rgba(132,225,211,.24),transparent 38%),linear-gradient(180deg,#f2faf8 0%,#f8fbff 100%)}
+.gdoc__head .eyebrow{color:#008c79;font-weight:800;letter-spacing:.12em}
+.gdoc__card{position:relative;overflow:hidden;isolation:isolate;border:1px solid #cee8e5;border-radius:30px;background:linear-gradient(140deg,#fff 35%,#f2faf9 100%);box-shadow:0 24px 60px rgba(2,48,75,.10),0 4px 14px rgba(2,167,133,.08)}
+.gdoc__card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#00b597,#35d1b4 35%,#4087e8 72%,#afbfff)}
+.gdoc__photo{width:100%;border-radius:22px;box-shadow:0 16px 32px rgba(1,37,89,.16)}
+.gdoc__photo:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 38%,rgba(0,20,45,.15))}
+.gdoc__photo span{z-index:1;left:14px;right:14px;bottom:14px;padding:14px 16px;border:1px solid rgba(160,240,226,.28);border-radius:16px;background:linear-gradient(120deg,rgba(1,31,74,.97),rgba(2,62,81,.92));box-shadow:0 10px 26px rgba(0,18,40,.24);font-size:13px;line-height:1.45}
+.gdoc__photo span strong{font-size:15px;color:#fff}
+.gdoc__body{align-self:center;min-width:0}
+.gdoc__stats li{position:relative;overflow:hidden;border:1px solid rgba(155,242,223,.28);background:radial-gradient(circle at 100% 0%,rgba(76,225,192,.23),transparent 55%),linear-gradient(135deg,#072b46,#075f5d);box-shadow:0 9px 22px rgba(5,75,80,.15)}
+.gdoc__stats strong{font-weight:800;letter-spacing:-.035em}
+.gdoc__facts>div{border-color:#d9ece8}.gdoc__facts dt{color:#008b75}.gdoc__facts dd{font-weight:500}
+.gdoc__sees li{border:1px solid #d0ede6;background:#edf9f6}
+.docs--three .dcard{border:1px solid #d7e9e8;border-radius:26px;background:linear-gradient(150deg,#fff 50%,#f2faf9);box-shadow:0 18px 42px rgba(3,49,74,.10);transition:transform .25s,box-shadow .25s,border-color .25s}
+.docs--three .dcard__photo{border-bottom:4px solid #12b89e}.docs--three .dcard:nth-child(2) .dcard__photo{border-color:#4289e7}.docs--three .dcard:nth-child(3) .dcard__photo{border-color:#7764db}
+.docs--three .dcard__body{padding:26px}.docs--three .dcard h3{font-weight:700;color:#062b50;letter-spacing:-.025em}.docs--three .dcard__role{background:#e3f6f0;border:1px solid #c5eadf;color:#006b5b}
+@media(hover:hover){.docs--three .dcard:hover{border-color:#7cd7c7;box-shadow:0 25px 55px rgba(3,70,82,.17)}}
+@media(max-width:860px){.gdoc__photo{max-width:340px}.gdoc__stats,.gdoc__stats--two{grid-template-columns:repeat(2,minmax(0,1fr))}.gdoc__stats li{min-width:0}.gdoc__stats li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:480px){.gdoc__card{border-radius:24px;padding:16px;gap:22px}.gdoc__photo,.gdoc__card--plain .gdoc__photo{max-width:none}.gdoc__stats{gap:9px}.gdoc__stats li{padding:14px 12px}.gdoc__stats strong{font-size:28px}.gdoc__stats span{font-size:12px}.docs--three .dcard__body{padding:23px}}
+@media(prefers-reduced-motion:reduce){.docs--three .dcard,.gdoc__stats li{transition:none}.gdoc__stats li:hover,.docs--three .dcard:hover{transform:none}}
